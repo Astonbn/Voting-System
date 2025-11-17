@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mulunshi Unversity</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header role="banner">
+        <h1>MUSU Election 2024</h1>
+        <p class="subtitle">Cast your vote for your next leader</p>
+    </header>
+
+    <main role="main">
+        <!-- Admin Reset Button (only visible with ?admin=true) -->
+        <div id="admin-panel" class="admin-panel" style="display: none;">
+            <button id="reset-votes" class="reset-btn">Reset All Votes</button>
+        </div>
+
+        <!-- Voting Section -->
+        <section id="voting-section" class="voting-section">
+            <h2>Candidates</h2>
+            <div id="candidates-list" class="candidates-grid" role="list" aria-label="List of candidates">
+                <!-- Candidate cards will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="results-section">
+            <h2>Live Results</h2>
+            <div id="results-container" class="results-container">
+                <!-- Results will be dynamically updated here -->
+            </div>
+        </section>
+
+        <!-- Error/Status Messages -->
+        <div id="status-message" class="status-message" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <footer role="contentinfo">
+        <p>Thank You for Casting your vote.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <!-- Firebase Scripts -->
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "YOUR_KEY",
+        authDomain: "YOUR_DOMAIN",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_BUCKET",
+        messagingSenderId: "YOUR_ID",
+        appId: "YOUR_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+</script>
+
+</body>
+</html>
